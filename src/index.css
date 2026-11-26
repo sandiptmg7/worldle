@@ -1,0 +1,293 @@
+/* ==============================================================
+   Wordle - stylesheet
+   Based on the Tic-tac-toe stylesheet handed out in Session 1,
+   with Wordle tile and key colours added at the bottom.
+   ============================================================== */
+
+/* 1. Palette ---------------------------------------------------- */
+:root {
+  --ink: #1d2430;
+  --paper: #fdfaf5;
+  --panel: #f3ede4;
+  --line: #d6dce3;
+  --muted: #5c6773;
+  --x: #b23a0e;         /* X marks: 5.76:1 on white */
+  --o: #1f5f99;         /* O marks: 6.42:1 on white */
+  --win: #fbe7a1;       /* winning squares: background only */
+  --focus: #1c8a9c;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* 2. The page --------------------------------------------------- */
+.game {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.status {
+  min-height: 1.5em;   /* always there, so the live region never moves */
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* 3. The board -------------------------------------------------- */
+.board {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.board-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.square {
+  width: 5rem;
+  height: 5rem;
+  font: inherit;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--muted);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.square-x {
+  color: var(--x);
+}
+
+.square-o {
+  color: var(--o);
+}
+
+/* the winning line: a new background AND a thicker border, so colour
+   is never the only thing that shows it (WCAG 1.4.1) */
+.square-win {
+  background: var(--win);
+  border: 4px solid var(--ink);
+}
+
+/* 4. Buttons ---------------------------------------------------- */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--muted);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* 5. Initials: three slots and an on-screen keyboard ------------- */
+.initials {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: 0.5rem;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--muted);
+  border-radius: 0.25rem;
+}
+
+.slot-filled {
+  border-color: var(--ink);
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.key {
+  min-width: 2.25rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--muted);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.key-wide {
+  min-width: 4.5rem;
+}
+
+/* letters already typed: a dark key, not just a different colour */
+.key-used {
+  color: #fff;
+  background: var(--ink);
+}
+
+/* 6. Scoreboard ------------------------------------------------- */
+.scoreboard {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.scoreboard h2 {
+  font-size: 1.25rem;
+}
+
+/* 7. The draw dialog ------------------------------------------- */
+.dialog {
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+}
+
+.dialog::backdrop {
+  background: rgba(29, 36, 48, 0.6);
+}
+
+@media (max-width: 24rem) {
+  .square {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .key {
+    min-width: 1.75rem;
+  }
+}
+
+/* ==============================================================
+   8. WORDLE ADDITIONS
+   ============================================================== */
+
+/* Tiles (they reuse the .board and .board-row layout classes) */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 0.25rem;
+}
+
+/* a letter has been typed but not submitted yet */
+.tile-filled {
+  border-color: var(--ink);
+}
+
+/* green: right letter, right slot */
+.tile-correct {
+  color: #fff;
+  background: #2f7d3a;
+  border-color: #2f7d3a;
+}
+
+/* yellow: letter is in the word, wrong slot */
+.tile-present {
+  color: var(--ink);
+  background: #f0c93b;
+  border-color: #f0c93b;
+}
+
+/* gray: letter is not in the word */
+.tile-absent {
+  color: #fff;
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+/* Keyboard keys use the same three colours as the tiles */
+.key-correct {
+  color: #fff;
+  background: #2f7d3a;
+  border-color: #2f7d3a;
+}
+
+.key-present {
+  color: var(--ink);
+  background: #f0c93b;
+  border-color: #f0c93b;
+}
+
+.key-absent {
+  color: #fff;
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+.keyboard {
+  margin: 1rem 0;
+}
+
+/* the revealed word in the game-over dialog */
+.answer {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+}
